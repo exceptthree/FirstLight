@@ -1,0 +1,55 @@
+#include <winver.h>
+
+#if defined(FL_SETTINGS)
+#define FL_FILE "FirstLight.exe"
+#define FL_NAME "FirstLight"
+#define FL_DESC "FirstLight"
+#elif defined(FL_HOST)
+#define FL_FILE "FirstLight.Host.exe"
+#define FL_NAME "FirstLight.Host"
+#define FL_DESC "FirstLight Session Host"
+#elif defined(FL_PLAYER)
+#define FL_FILE "FirstLight.Player.exe"
+#define FL_NAME "FirstLight.Player"
+#define FL_DESC "FirstLight Animation Player"
+#elif defined(FL_GUARDIAN)
+#define FL_FILE "FirstLight.Guardian.exe"
+#define FL_NAME "FirstLight.Guardian"
+#define FL_DESC "FirstLight Session Guardian"
+#elif defined(FL_RECOVERY)
+#define FL_FILE "FirstLight.Recovery.exe"
+#define FL_NAME "FirstLight.Recovery"
+#define FL_DESC "FirstLight Recovery"
+#else
+#error FirstLight target is required
+#endif
+
+101 ICON "src/firstlight.ico"
+1 24 "src/firstlight.manifest"
+
+1 VERSIONINFO
+ FILEVERSION 1,0,1,0
+ PRODUCTVERSION 1,0,1,0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "ProductName", "FirstLight"
+            VALUE "ProductVersion", "1.0.1"
+            VALUE "FileDescription", FL_DESC
+            VALUE "FileVersion", "1.0.1.0"
+            VALUE "InternalName", FL_NAME
+            VALUE "OriginalFilename", FL_FILE
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

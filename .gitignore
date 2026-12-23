@@ -1,0 +1,37 @@
+# Local output and per-account state
+/build/
+/bin/
+/runtime/
+/dist/
+/userdata/
+/video/
+*.exe
+*.zip
+*.log
+*.bgra
+*.ini
+*.o
+*.obj
+*.pdb
+*.wav
+*.m4a
+*.mp3
+*.mp4
+*.webm
+*.avi
+*.mkv
+*.mov
+*.gif
+__pycache__/
+.venv/
+.vs/
+.vscode/
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+
+# Only the full Optics sample belongs under version control.
+/media/*
+!/media/FirstLight-Optics.mp4
+/docs/FirstLight-Optics-first.png
