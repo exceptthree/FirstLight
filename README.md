@@ -8,7 +8,7 @@
 
 通过 Windows 身份验证后，FirstLight 全屏播放一段本地视频。正常播放时，程序等到末帧显示、音频播完，再淡出到桌面。你可以调整音量、淡出时长和画面比例，也可以只预览，不启用登录播放。
 
-[查看示例动画](media/FirstLight-Optics.mp4) · [从源码构建](#从源码构建) · [首次使用](#首次使用) · [恢复桌面](#恢复桌面)
+[下载 Windows x64 免安装包](https://github.com/exceptthree/FirstLight/releases/download/v1.0.1/FirstLight-1.0.1-Windows-x64.zip) · [发行说明与校验文件](https://github.com/exceptthree/FirstLight/releases/tag/v1.0.1) · [查看示例动画](media/FirstLight-Optics.mp4) · [从源码构建](#从源码构建) · [首次使用](#首次使用) · [恢复桌面](#恢复桌面)
 
 ![FirstLight 主界面，左侧为视频预览，右侧为播放设置和登录开关](docs/FirstLight-1.0.png)
 
@@ -25,21 +25,11 @@
 | --- | --- | --- | --- |
 | 9.6 秒 | 2560 × 1600，16∶10 | H.264，30 FPS | AAC，48 kHz，立体声 |
 
-仓库只收录这一支 MP4。应用默认使用的 5.2 秒日出动画由构建者在本地生成。要使用光学动画，把 `media/FirstLight-Optics.mp4` 放在固定位置，拖入 FirstLight 窗口即可。
+仓库和免安装包只收录这一支视频。首次启动时，它会作为默认动画加载。播放自选视频时，请将视频保留在本地固定位置。
 
 ## 从源码构建
 
-准备 Windows 11 x64、PowerShell 7、MSYS2 MinGW64 的 `g++` 和 `windres`。首次生成内置日出动画还需要 Python 3、NumPy、Pillow 和带有 libx264 与 AAC 编码器的 FFmpeg。示例生成脚本使用 Windows 自带的 Segoe UI Light 字体。
-
-在仓库根目录打开 PowerShell 7，依次运行以下命令。第一组命令只需在首次构建或重新生成内置示例时执行。
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install numpy pillow
-.\.venv\Scripts\python.exe .\tools\make_demo.py
-```
-
-如果 FFmpeg 未加入 PATH，可将 `ffmpeg.exe` 的完整路径作为 `make_demo.py` 的第一个参数传入。
+准备 Windows 11 x64、PowerShell 7、MSYS2 MinGW64 的 `g++` 和 `windres`。在仓库根目录打开 PowerShell 7，依次运行以下命令。构建免安装包可以直接使用仓库中的视频和封面，无需 Python 或 FFmpeg。
 
 ```powershell
 .\release.ps1
@@ -52,7 +42,7 @@ python -m venv .venv
 
 ## 首次使用
 
-1. 将构建好的 ZIP 完整解压到本地固定磁盘的可写目录，保留 `runtime` 和 `media` 目录，运行 `FirstLight.exe`。程序未进行代码签名。
+1. 下载上方的免安装包或自行构建，将 ZIP 完整解压到本地固定磁盘的可写目录，保留 `runtime` 和 `media` 目录，运行 `FirstLight.exe`。程序未进行代码签名。
 2. 拖入本地视频或按 **Ctrl + O** 选择文件。推荐 5 至 15 秒的 H.264 MP4，音频使用 AAC。程序会记住原路径，请保留选中的文件。
 3. 按 **F5** 预览并检查画面、音量和淡出时间。单击或按 **Esc** 可跳过。首次启用前需完整预览一次。
 4. 选择 **预览并启用一次**，按提示确认。如果已经完整预览过，直接选择 **启用一次**。保存其他工作后注销，再重新登录。
@@ -80,11 +70,21 @@ python -m venv .venv
 | [渲染](src/renderer.cpp) · [解码](src/media.cpp) · [音频](src/audio.cpp) | Direct3D 11、DXGI、Media Foundation 与 WASAPI |
 | [监护](src/guardian.cpp) · [恢复](src/recovery.cpp) | 处理超时、异常退出和恢复默认登录 |
 
+### 开发测试（可选）
+
+开发版的部分测试使用单独的 1600 × 1000 日出短片。请安装 Python 3 和支持 libx264、AAC 的 FFmpeg，并把 FFmpeg 加入 PATH。在仓库根目录运行以下命令生成测试素材。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install numpy pillow
+.\.venv\Scripts\python.exe .\tools\make_demo.py
+```
+
 使用 `.\build.ps1 -Clean` 生成开发版。该命令会更新 `bin` 下的可执行文件，先在应用中恢复默认登录。使用 `.\tests\audio.ps1 -Optics` 可对仓库中的光学动画执行静音音频测试。普通使用只需保留解压后的应用文件和选中的视频。
 
 ### 重新制作光学动画（可选）
 
-仓库已包含可直接播放的 MP4，构建应用不需要重新渲染。若想修改镜组模型、动效或声音，可在单独的工作副本中运行 [make_optics.ps1](tools/make_optics.ps1)。该脚本需要 OpenGL 4.3、Microsoft Zira Desktop 英文语音和以下 Python 依赖。它会覆盖该副本中的光学动画，另行生成的伴奏版和小尺寸视频已加入忽略规则。
+仓库已包含可直接播放的 MP4，构建应用不需要重新渲染。若想修改镜组模型、动效或声音，可在单独的工作副本中运行 [make_optics.ps1](tools/make_optics.ps1)。该脚本使用上一步创建的 Python 虚拟环境，需要 OpenGL 4.3、Microsoft Zira Desktop 英文语音和以下 Python 依赖。它会覆盖该副本中的光学动画，另行生成的伴奏版和小尺寸视频已加入忽略规则。
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pip install numpy scipy soundfile opencv-python pycairo fonttools moderngl imageio-ffmpeg

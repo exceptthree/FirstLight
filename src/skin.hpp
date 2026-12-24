@@ -136,7 +136,7 @@ struct Canvas {
         poly({{58,532},{58,541},{67,541}},accent);
         poly({{53,541},{53,550},{60,545}},black);
         auto name=s.cfg.video.substr(s.cfg.video.find_last_of(L"\\/")+1);
-        if(s.preset())name=L"FirstLight   /   Sunrise";
+        if(s.preset())name=fl::builtinTitle;
         if(!s.ready)name=L"选择动画视频";
         text(name,{94,516,423,30},s.preset()&&s.ready?17.f:16.f,black,true,0,
             s.preset()&&s.ready?L"Arial":L"Microsoft YaHei UI");

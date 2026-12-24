@@ -16,7 +16,15 @@ std::wstring here();
 std::wstring data();
 std::wstring quote(const std::wstring& s);
 std::wstring full(const std::wstring& s);
-inline std::wstring builtinVideo(){return full(here()+L"\\..\\media\\FirstLight.mp4");}
+// The portable release ships Optics. Developer probes use the smaller generated clip.
+#ifdef FIRSTLIGHT_RELEASE
+inline constexpr wchar_t builtinFile[]=L"FirstLight-Optics.mp4";
+inline constexpr wchar_t builtinTitle[]=L"FirstLight   /   Optical Systems";
+#else
+inline constexpr wchar_t builtinFile[]=L"FirstLight.mp4";
+inline constexpr wchar_t builtinTitle[]=L"FirstLight   /   Sunrise";
+#endif
+inline std::wstring builtinVideo(){return full(here()+L"\\..\\media\\"+builtinFile);}
 Config load();
 bool save(const Config& c);
 bool enabled();

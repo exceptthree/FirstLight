@@ -5,7 +5,7 @@ $ErrorActionPreference='Stop'
 $version='1.0.1'
 $name="FirstLight-$version-Windows-x64.zip"
 $dist=Join-Path $PSScriptRoot 'dist'
-$clip='FirstLight'
+$clip='FirstLight-Optics'
 
 # Declare every shipped asset explicitly. No working data, diagnostic traces,
 # test fixtures, project sources or earlier builds belong in the archive.

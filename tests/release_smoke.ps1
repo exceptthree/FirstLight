@@ -19,7 +19,7 @@ if(($files|Where-Object Extension -eq '.exe'|Where-Object {$_.VersionInfo.Produc
 
 # Keep local videos and artwork out of the portable app, even if the release
 # script's own file list changes. Verify each PNG in the shipped icon group.
-foreach($name in 'FirstLight.jpg','FirstLight.mp4'){
+foreach($name in 'FirstLight-Optics.jpg','FirstLight-Optics.mp4'){
     $asset=Join-Path $folder "media\$name"
     if((Get-FileHash -LiteralPath $asset).Hash -ne (Get-FileHash -LiteralPath "$root\media\$name").Hash){
         throw "Unexpected demo asset: $name"
@@ -41,7 +41,7 @@ foreach($exe in ($files | Where-Object Extension -eq '.exe')){
         if(!$binary.Contains($image,[StringComparison]::Ordinal)){throw "Missing FirstLight icon in $exe"}
     }
 }
-'PASS bundled Sunrise media and all ten icon sizes in each executable'
+'PASS bundled Optics media and all ten icon sizes in each executable'
 $before=(Get-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Winlogon' -ErrorAction SilentlyContinue).Shell
 foreach($cmd in '--test','--simulate','--stub'){
     & "$runtime\FirstLight.Host.exe" $cmd | Out-Null
@@ -52,9 +52,9 @@ if(Test-Path -LiteralPath "$folder\userdata"){throw 'Developer command had side 
 & "$PSScriptRoot\desktop_ui.ps1" -AppRoot $folder
 $ini=Get-Content -LiteralPath "$u\FirstLight.ini" -Raw
 if($ini -notmatch 'Compatible=1' -or $ini -notmatch 'Serial=0' -or
-   ($ini -split '\r?\n') -notcontains "Video=$folder\media\FirstLight.mp4"){throw 'Defaults mismatch'}
-if((Get-ChildItem -LiteralPath $u -Filter '*.bgra' | Select-Object -First 1).Length -ne 6400072){throw 'Invalid poster cache'}
-'PASS Sunrise poster and defaults'
+   ($ini -split '\r?\n') -notcontains "Video=$folder\media\FirstLight-Optics.mp4"){throw 'Defaults mismatch'}
+if((Get-ChildItem -LiteralPath $u -Filter '*.bgra' | Select-Object -First 1).Length -ne (72+2560*1600*4)){throw 'Invalid poster cache'}
+'PASS Optics poster and defaults'
 if($Preview){
     & "$runtime\FirstLight.Host.exe" --preview | Out-Null
     if($LASTEXITCODE){throw "Preview failed or skipped, see $u\preview.log"}

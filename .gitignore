@@ -34,4 +34,5 @@ Desktop.ini
 # Only the full Optics sample belongs under version control.
 /media/*
 !/media/FirstLight-Optics.mp4
+!/media/FirstLight-Optics.jpg
 /docs/FirstLight-Optics-first.png
